@@ -18,17 +18,17 @@ export function SectionTitle({
   const centered = align === 'center'
 
   return (
-    <header className={cn('mb-12 md:mb-16', centered && 'text-center')}>
+    <header className={cn('mb-10 md:mb-12', centered && 'text-center')}>
       <p
         id={`${id}-eyebrow`}
-        className="mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-primary uppercase"
+        className="mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] text-primary uppercase"
       >
-        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-primary" />
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--c-primary)]" />
         {eyebrow}
       </p>
       <h2
         id={id}
-        className="text-3xl font-extrabold tracking-tight text-balance leading-[1.1] sm:text-4xl"
+        className="font-display text-3xl font-bold tracking-tight text-balance leading-[1.1] sm:text-4xl"
       >
         {title}
       </h2>

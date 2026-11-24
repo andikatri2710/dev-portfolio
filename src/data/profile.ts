@@ -3,7 +3,7 @@ import type { L10n, Stat } from '../types'
 export const profile = {
   name: 'Andika Tri Handoyo',
   initials: 'AH',
-  role: 'Full Stack Developer',
+  role: 'Full Stack Developer | AI Integration',
   location: 'Kemayoran, Jakarta Raya, Indonesia',
   email: 'andikatri2710@gmail.com',
   tagline: {

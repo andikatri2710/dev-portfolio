@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { LanguageSwitcher } from './LanguageSwitcher'
-import { ThemeToggle } from './ThemeToggle'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useLanguage } from '../i18n/LanguageContext'
 import { profile } from '../data/profile'
 import { fmt } from '../i18n/ui'
 import { cn } from '../utils/cn'
 
-/** Section ids are identical in every language — keep them stable. */
-const SECTION_IDS = ['tentang', 'keahlian', 'proyek', 'pengalaman', 'layanan', 'kontak']
+const SECTION_IDS = ['tentang', 'layanan', 'proyek', 'keahlian', 'ai', 'pengalaman', 'kontak']
 
 export function Navbar() {
   const { s } = useLanguage()
@@ -35,28 +33,29 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-all',
+        'fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all',
         scrolled || open
-          ? 'border-line bg-surface/95 shadow-sm'
-          : 'border-line/70 bg-bg/85',
+          ? 'border-line bg-bg/90 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)]'
+          : 'border-transparent bg-bg/50',
       )}
     >
       <nav aria-label={s.navAria} className="container-page flex h-16 items-center justify-between">
         <a
           href="#top"
           aria-label={fmt(s.logoAria, { name: profile.name })}
-          className="flex items-center gap-2 font-bold tracking-tight text-fg"
+          className="flex items-center gap-2 font-display font-bold tracking-tight text-fg"
         >
           <span
             aria-hidden="true"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--g-from)] via-[var(--g-via)] to-[var(--g-to)] text-sm font-extrabold text-white shadow-sm"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent via-primary to-blue text-sm font-extrabold text-primary-contrast shadow-[var(--glow-orange)]"
           >
             {profile.initials}
           </span>
-          <span className="hidden sm:inline">{profile.name}</span>
+          <span className="hidden sm:inline">
+            Andika<span className="text-primary">.</span>
+          </span>
         </a>
 
-        {/* Desktop links */}
         <ul className="hidden items-center gap-1 lg:flex">
           {s.navItems.map((item) => (
             <li key={item.id}>
@@ -66,8 +65,8 @@ export function Navbar() {
                 className={cn(
                   'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                   active === item.id
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-muted hover:text-fg hover:bg-surface/60',
+                    ? 'bg-primary/15 text-primary'
+                    : 'text-muted hover:bg-surface hover:text-fg',
                 )}
               >
                 {item.label}
@@ -78,10 +77,9 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <ThemeToggle />
           <a
             href="#kontak"
-            className="hidden rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-contrast transition-colors hover:bg-primary-strong sm:inline-flex"
+            className="hidden rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-contrast sm:inline-flex"
           >
             {s.ctaContact}
           </a>
@@ -102,13 +100,12 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-line bg-surface/95 lg:hidden"
+        className="border-t border-line bg-bg/95 lg:hidden"
       >
-        <ul className="container-page flex flex-col gap-1 py-4">
+        <ul className="container-page flex flex-col gap-1.5 py-4">
           {s.navItems.map((item) => (
             <li key={item.id}>
               <a
@@ -116,10 +113,10 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 aria-current={active === item.id ? 'true' : undefined}
                 className={cn(
-                  'block rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
+                  'block rounded-xl border px-4 py-3 text-base font-semibold transition-colors',
                   active === item.id
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-muted hover:text-fg',
+                    ? 'border-primary/40 bg-primary/10 text-primary'
+                    : 'border-line bg-surface text-muted hover:text-fg',
                 )}
               >
                 {item.label}
@@ -130,7 +127,7 @@ export function Navbar() {
             <a
               href="#kontak"
               onClick={() => setOpen(false)}
-              className="block rounded-lg bg-primary px-3 py-2.5 text-center text-base font-semibold text-primary-contrast"
+              className="block rounded-xl bg-primary px-4 py-3 text-center text-base font-semibold text-primary-contrast"
             >
               {s.ctaContact}
             </a>

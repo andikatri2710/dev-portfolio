@@ -3,6 +3,7 @@ import { AlertTriangle, ExternalLink, Star, Users } from 'lucide-react'
 import { GithubIcon } from './brand/GithubIcon'
 import { githubUsername } from '../data/socials'
 import { useLanguage } from '../i18n/LanguageContext'
+import { BentoCard } from './BentoCard'
 import { Reveal } from './Reveal'
 import { SectionTitle } from './SectionTitle'
 
@@ -29,8 +30,6 @@ type Status = 'loading' | 'ready' | 'error'
 
 const API = 'https://api.github.com'
 
-/** GitHub section using the public API (no token, no secrets in the bundle).
- *  Loading, error, and fallback states so the page stays usable if API fails. */
 export function GithubSection() {
   const { s } = useLanguage()
   const [status, setStatus] = useState<Status>('loading')
@@ -79,7 +78,7 @@ export function GithubSection() {
   return (
     <section
       aria-labelledby="github-title"
-      className="scroll-mt-24 border-y border-line bg-surface-2/30 py-20 md:py-28"
+      className="scroll-mt-24 py-16 md:py-24"
     >
       <div className="container-page">
         <SectionTitle
@@ -92,43 +91,47 @@ export function GithubSection() {
         <Reveal>
           <div className="mx-auto max-w-3xl">
             {status === 'loading' ? (
-              <div className="card animate-pulse p-6" role="status" aria-live="polite">
-                <p className="text-sm text-muted">{s.githubLoading}</p>
+              <BentoCard className="animate-pulse p-6" as="div">
+                <p className="text-sm text-muted" role="status" aria-live="polite">
+                  {s.githubLoading}
+                </p>
                 <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                   {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-16 rounded-lg bg-surface-2" />
+                    <div key={i} className="h-16 rounded-xl bg-surface-2" />
                   ))}
                 </div>
-              </div>
+              </BentoCard>
             ) : null}
 
             {status === 'error' ? (
-              <div
-                className="card flex flex-wrap items-center gap-3 border-amber-400/50 p-6"
-                role="alert"
+              <BentoCard
+                className="flex flex-wrap items-center gap-3 border-accent/40 p-6"
+                as="div"
               >
-                <AlertTriangle aria-hidden="true" className="h-5 w-5 shrink-0 text-amber-500" />
-                <p className="flex-1 text-sm text-muted">{s.githubError}</p>
+                <AlertTriangle aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+                <p className="flex-1 text-sm text-muted" role="alert">
+                  {s.githubError}
+                </p>
                 <a
                   href={`https://github.com/${githubUsername}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-line px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary"
                 >
                   {s.githubOpen}
                   <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
                 </a>
-              </div>
+              </BentoCard>
             ) : null}
 
             {status === 'ready' && profile ? (
-              <div className="card p-6">
+              <BentoCard glow className="p-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <a
                     href={profile.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-bold hover:text-primary"
+                    className="inline-flex items-center gap-2 font-display font-bold hover:text-primary"
                   >
                     <GithubIcon className="h-5 w-5" />
                     {profile.login}
@@ -157,7 +160,7 @@ export function GithubSection() {
                           href={repo.html_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group flex items-start justify-between gap-4 rounded-lg border border-line bg-surface p-3.5 transition-colors hover:border-primary"
+                          className="group flex items-start justify-between gap-4 rounded-xl border border-line bg-surface-2 p-3.5 transition-colors hover:border-primary"
                         >
                           <span className="min-w-0">
                             <span className="block truncate text-sm font-semibold group-hover:text-primary">
@@ -183,7 +186,7 @@ export function GithubSection() {
                 ) : (
                   <p className="mt-5 text-sm text-muted">{s.githubEmpty}</p>
                 )}
-              </div>
+              </BentoCard>
             ) : null}
           </div>
         </Reveal>

@@ -26,6 +26,14 @@ export function Reveal({ children, className, delay = 0, as: Tag = 'div' }: Reve
       return
     }
 
+    const rect = el.getBoundingClientRect()
+    const alreadyInView =
+      rect.top < window.innerHeight * 0.92 && rect.bottom > window.innerHeight * 0.08
+    if (alreadyInView) {
+      setVisible(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -33,7 +41,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = 'div' }: Reve
           observer.disconnect()
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
     )
 
     observer.observe(el)

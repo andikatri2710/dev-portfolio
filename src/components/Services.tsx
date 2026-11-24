@@ -1,7 +1,17 @@
 import { services } from '../data/services'
 import { useLanguage } from '../i18n/LanguageContext'
+import { BentoCard } from './BentoCard'
 import { Reveal } from './Reveal'
 import { SectionTitle } from './SectionTitle'
+
+const ACCENT = [
+  'text-[#c8f542] bg-[#c8f542]/15',
+  'text-[#ff6b2c] bg-[#ff6b2c]/15',
+  'text-[#fbbf24] bg-[#fbbf24]/15',
+  'text-[#3b82f6] bg-[#3b82f6]/15',
+  'text-[#a3e635] bg-[#a3e635]/15',
+  'text-[#22d3ee] bg-[#22d3ee]/15',
+] as const
 
 export function Services() {
   const { s, t } = useLanguage()
@@ -10,7 +20,7 @@ export function Services() {
     <section
       id="layanan"
       aria-labelledby="services-title"
-      className="scroll-mt-24 border-y border-line bg-surface-2/30 py-20 md:py-28"
+      className="scroll-mt-24 py-16 md:py-24"
     >
       <div className="container-page">
         <SectionTitle
@@ -20,24 +30,31 @@ export function Services() {
           description={s.servicesDesc}
         />
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, i) => {
-            const Icon = service.icon
-            return (
-              <Reveal key={t(service.title)} delay={(i % 3) * 80} className="h-full">
-                <article className="card h-full p-6 transition-all hover:-translate-y-1 hover:shadow-xl">
-                  <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-sm">
-                    <Icon aria-hidden="true" className="h-5 w-5" />
-                  </span>
-                  <h3 className="text-lg font-bold">{t(service.title)}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {t(service.description)}
-                  </p>
-                </article>
-              </Reveal>
-            )
-          })}
-        </div>
+        <Reveal>
+          <BentoCard glow className="p-5 sm:p-8">
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+              {services.map((service, i) => {
+                const Icon = service.icon
+                const accent = ACCENT[i % ACCENT.length]
+                return (
+                  <li key={t(service.title)} className="text-center">
+                    <span
+                      className={`mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl ${accent}`}
+                    >
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-sm font-bold text-fg">
+                      {t(service.title)}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-muted">
+                      {t(service.description)}
+                    </p>
+                  </li>
+                )
+              })}
+            </ul>
+          </BentoCard>
+        </Reveal>
       </div>
     </section>
   )

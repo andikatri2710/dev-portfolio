@@ -6,19 +6,19 @@ const STORAGE_KEY = 'portfolio-theme'
 
 function readChoice(): ThemeChoice {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored === 'light' || stored === 'dark') return stored
   } catch {
-    return 'light'
+    /* private mode */
   }
+  return 'dark'
 }
 
 function applyChoice(choice: ThemeChoice) {
-  const root = document.documentElement
-  if (choice === 'dark') root.dataset.theme = 'dark'
-  else delete root.dataset.theme
+  document.documentElement.dataset.theme = choice
 }
 
-/** Default is light sage. Dark is opt-in and stored locally. */
+/** Dark-first bento theme; light is opt-in and stored locally. */
 export function useTheme() {
   const [choice, setChoice] = useState<ThemeChoice>(readChoice)
 

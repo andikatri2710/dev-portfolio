@@ -1,4 +1,5 @@
 import { About } from './components/About'
+import { AiSection } from './components/AiSection'
 import { BackToTop } from './components/BackToTop'
 import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
@@ -28,10 +29,11 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
-        <Projects />
-        <Experience />
         <Services />
+        <Projects />
+        <Skills />
+        <AiSection />
+        <Experience />
         <GithubSection />
         <Contact />
       </main>

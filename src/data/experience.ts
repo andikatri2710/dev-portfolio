@@ -4,7 +4,7 @@ export const experiences: ExperienceItem[] = [
   {
     company: 'Kolink Network Solution',
     position: 'Full Stack Web Developer',
-    period: { id: 'Nov 2025 – Sekarang', en: 'Nov 2025 – Present' },
+    period: { id: 'Nov 2025 – Nov 2026', en: 'Nov 2025 – Nov 2026' },
     location: 'Jakarta, Indonesia',
     highlights: [
       {

@@ -3,6 +3,7 @@ import { Check, Copy, Mail } from 'lucide-react'
 import { profile } from '../data/profile'
 import { socials } from '../data/socials'
 import { useLanguage } from '../i18n/LanguageContext'
+import { BentoCard } from './BentoCard'
 import { Reveal } from './Reveal'
 import { SectionTitle } from './SectionTitle'
 
@@ -24,7 +25,7 @@ export function Contact() {
     <section
       id="kontak"
       aria-labelledby="contact-title"
-      className="scroll-mt-24 border-y border-line bg-surface-2/30 py-20 md:py-28"
+      className="scroll-mt-24 py-16 md:py-24"
     >
       <div className="container-page">
         <SectionTitle
@@ -34,12 +35,19 @@ export function Contact() {
           description={s.contactDesc}
         />
 
-        <Reveal className="mx-auto max-w-3xl">
-          <div className="card overflow-hidden">
-            <div className="border-b border-line bg-gradient-to-br from-[var(--g-from)]/10 via-transparent to-[var(--g-to)]/10 p-6 sm:p-8">
+        <Reveal>
+          <BentoCard glow className="mx-auto max-w-3xl overflow-hidden">
+            <div className="bg-gradient-to-br from-accent/15 via-transparent to-primary/10 p-6 sm:p-8">
+              <p className="font-display text-2xl font-bold text-gradient sm:text-3xl">
+                {s.contactHeadline}
+              </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+                {s.contactSideNote}
+              </p>
+
               <a
                 href={`mailto:${profile.email}`}
-                className="text-xl font-bold break-all hover:text-primary sm:text-2xl"
+                className="mt-6 block break-all text-lg font-bold hover:text-primary sm:text-xl"
               >
                 {profile.email}
               </a>
@@ -47,7 +55,7 @@ export function Contact() {
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-contrast transition-all hover:-translate-y-0.5 hover:bg-primary-strong"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-contrast transition-all hover:bg-primary-strong"
                 >
                   <Mail aria-hidden="true" className="h-4 w-4" />
                   {s.sendEmail}
@@ -56,12 +64,12 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold transition-all hover:border-primary hover:text-primary"
                   aria-live="polite"
                 >
                   {copyState === 'copied' ? (
                     <>
-                      <Check aria-hidden="true" className="h-4 w-4 text-ok" />
+                      <Check aria-hidden="true" className="h-4 w-4 text-primary" />
                       {s.copied}
                     </>
                   ) : copyState === 'failed' ? (
@@ -76,7 +84,7 @@ export function Contact() {
               </div>
             </div>
 
-            <ul className="grid gap-3 p-6 sm:grid-cols-2">
+            <ul className="grid gap-3 border-t border-line p-6 sm:grid-cols-2 sm:p-8">
               {socials
                 .filter((link) => !link.url.startsWith('mailto:'))
                 .map(({ label, handle, url, icon: Icon }) => (
@@ -85,10 +93,10 @@ export function Contact() {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-xl border border-line bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-primary"
+                      className="flex items-center gap-3 rounded-xl border border-line bg-surface-2 p-4 transition-all hover:-translate-y-0.5 hover:border-primary"
                     >
                       <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <Icon aria-hidden="true" className="h-4.5 w-4.5" />
+                        <Icon aria-hidden="true" className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold">{label}</span>
@@ -100,7 +108,7 @@ export function Contact() {
                   </li>
                 ))}
             </ul>
-          </div>
+          </BentoCard>
         </Reveal>
       </div>
     </section>

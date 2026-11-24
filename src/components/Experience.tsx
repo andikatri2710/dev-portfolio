@@ -2,6 +2,7 @@ import { Building2, GraduationCap } from 'lucide-react'
 import { education, experiences } from '../data/experience'
 import { useLanguage } from '../i18n/LanguageContext'
 import { fmt } from '../i18n/ui'
+import { BentoCard } from './BentoCard'
 import { Reveal } from './Reveal'
 import { SectionTitle } from './SectionTitle'
 
@@ -12,7 +13,7 @@ export function Experience() {
     <section
       id="pengalaman"
       aria-labelledby="experience-title"
-      className="scroll-mt-24 border-y border-line bg-surface-2/30 py-20 md:py-28"
+      className="scroll-mt-24 py-16 md:py-24"
     >
       <div className="container-page">
         <SectionTitle
@@ -22,20 +23,18 @@ export function Experience() {
           description={s.expDesc}
         />
 
-        <ol className="relative mx-auto max-w-3xl space-y-8 border-l-2 border-line pl-6 sm:pl-10">
+        <ol className="relative mx-auto max-w-3xl space-y-6 border-l-2 border-line pl-6 sm:pl-10">
           {experiences.map((exp, i) => (
-            <Reveal as="li" key={exp.company} delay={i * 90} className="relative">
+            <Reveal as="li" key={exp.company} delay={i * 80} className="relative">
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-1 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-primary bg-surface shadow-sm"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_0_3px_var(--c-primary)]/20" />
-              </span>
+                className="absolute top-5 left-0 flex h-3.5 w-3.5 -translate-x-[calc(50%+1px)] items-center justify-center rounded-full bg-primary shadow-[0_0_0_4px_var(--c-bg),0_0_12px_var(--c-primary)]"
+              />
 
-              <article className="card p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
+              <BentoCard className="p-5 transition-transform hover:-translate-y-1 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
                   <div>
-                    <h3 className="flex items-center gap-2 text-lg font-bold">
+                    <h3 className="flex items-center gap-2 font-display text-lg font-bold">
                       <Building2 aria-hidden="true" className="h-4 w-4 text-primary" />
                       {exp.company}
                     </h3>
@@ -55,7 +54,10 @@ export function Experience() {
                       key={t(item)}
                       className="flex items-start gap-2 text-sm text-muted"
                     >
-                      <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                      />
                       {t(item)}
                     </li>
                   ))}
@@ -68,13 +70,13 @@ export function Experience() {
                   {exp.technologies.map((tech) => (
                     <li
                       key={t(tech)}
-                      className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted"
+                      className="rounded-md border border-line bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted"
                     >
                       {t(tech)}
                     </li>
                   ))}
                 </ul>
-              </article>
+              </BentoCard>
             </Reveal>
           ))}
 
@@ -82,21 +84,19 @@ export function Experience() {
             <Reveal as="li" key={edu.institution} className="relative">
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-1 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-primary bg-surface shadow-sm"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_0_3px_var(--c-primary)]/20" />
-              </span>
+                className="absolute top-5 left-0 flex h-3.5 w-3.5 -translate-x-[calc(50%+1px)] items-center justify-center rounded-full bg-accent shadow-[0_0_0_4px_var(--c-bg),0_0_12px_var(--c-accent)]"
+              />
 
-              <div className="card flex flex-wrap items-center justify-between gap-x-4 gap-y-1 p-6">
+              <BentoCard className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 p-5 sm:p-6">
                 <div>
-                  <h3 className="flex items-center gap-2 text-lg font-bold">
-                    <GraduationCap aria-hidden="true" className="h-4 w-4 text-primary" />
+                  <h3 className="flex items-center gap-2 font-display text-lg font-bold">
+                    <GraduationCap aria-hidden="true" className="h-4 w-4 text-accent" />
                     {edu.institution}
                   </h3>
                   <p className="mt-1 text-sm text-muted">{t(edu.degree)}</p>
                 </div>
                 <p className="text-sm font-medium">{t(edu.period)}</p>
-              </div>
+              </BentoCard>
             </Reveal>
           ))}
         </ol>

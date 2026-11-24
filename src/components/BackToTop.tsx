@@ -27,7 +27,7 @@ export function BackToTop() {
         })
       }
       aria-label={s.backToTopAria}
-      className="fixed right-4 bottom-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-fg shadow-lg transition-all hover:border-primary hover:text-primary sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/40 bg-primary text-primary-contrast shadow-[var(--glow-lime)] transition-all hover:bg-primary-strong sm:right-6 sm:bottom-6"
     >
       <ArrowUp aria-hidden="true" className="h-5 w-5" />
     </button>

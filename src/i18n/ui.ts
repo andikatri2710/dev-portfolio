@@ -17,10 +17,11 @@ const id = {
   logoAria: '{name} — kembali ke atas',
   navItems: [
     { id: 'tentang', label: 'Tentang' },
-    { id: 'keahlian', label: 'Keahlian' },
-    { id: 'proyek', label: 'Proyek' },
-    { id: 'pengalaman', label: 'Pengalaman' },
     { id: 'layanan', label: 'Layanan' },
+    { id: 'proyek', label: 'Proyek' },
+    { id: 'keahlian', label: 'Keahlian' },
+    { id: 'ai', label: 'AI' },
+    { id: 'pengalaman', label: 'Pengalaman' },
     { id: 'kontak', label: 'Kontak' },
   ],
   ctaContact: 'Hubungi Saya',
@@ -29,6 +30,11 @@ const id = {
   langAria: 'Ganti bahasa',
   langId: 'ID',
   langEn: 'EN',
+
+  // Version switcher
+  versionAria: 'Pilih versi tampilan portfolio',
+  versionTitle: 'Bandingkan versi',
+  versionHint: 'Pilih gaya visual yang paling sesuai selera Anda.',
 
   // Theme toggle
   themeSystem: 'Ikuti sistem',
@@ -40,8 +46,28 @@ const id = {
 
   // Hero
   greeting: 'Halo, saya',
+  greetingElectric: "Hello, I'm",
+  heroRoleElectric: 'Full Stack Developer & AI Enthusiast',
+  heroHeadlineElectric: 'Turning Ideas Into Digital Experiences.',
   viewWork: 'Lihat Proyek',
+  viewWorkElectric: 'Explore My Work',
+  connectElectric: "Let's Connect",
   socialsAria: 'Tautan sosial',
+
+  // AI
+  aiEyebrow: 'AI & Innovation',
+  aiTitle: 'Exploring the Future with AI',
+  aiDesc:
+    'Ketertarikan dan pengalaman integrasi AI/LLM berdasarkan project nyata di portfolio.',
+  aiCardApps: 'AI Application Development',
+  aiCardChatbot: 'AI Chatbot Integration',
+  aiCardLlm: 'LLM / API Integration',
+  aiCardAutomation: 'Intelligent Automation',
+  aiAssistantTitle: 'AI Portfolio Assistant',
+  aiDemoBadge: 'Demo',
+  aiDemoNote:
+    'Ini demo berbasis data portfolio lokal — bukan LLM live. Tidak ada API key di frontend.',
+  aiAnswerLabel: 'Jawaban',
 
   // About
   aboutEyebrow: 'Tentang',
@@ -100,12 +126,25 @@ const id = {
   // Contact
   contactEyebrow: 'Kontak',
   contactTitle: 'Mari Bekerja Sama',
+  contactHeadline: "Let's Build Something Amazing Together.",
   contactDesc:
+    'Punya proyek menarik? Mari bangun sesuatu yang hebat bersama.',
+  contactSideNote:
     'Punya proyek, butuh bantuan integrasi, atau ingin diskusi ide? Kirim pesan — saya biasanya membalas dalam 1×24 jam.',
   sendEmail: 'Kirim Email',
+  sendMessage: 'Kirim Pesan',
   copyEmail: 'Salin email',
   copied: 'Tersalin!',
   copyFailed: 'Gagal menyalin — salin manual',
+  formName: 'Nama',
+  formEmail: 'Email',
+  formMessage: 'Pesan',
+  formTopics: 'Topik',
+  formNamePlaceholder: 'Nama Anda',
+  formEmailPlaceholder: 'you@email.com',
+  formMessagePlaceholder: 'Ceritakan singkat tentang proyek Anda…',
+  formMailtoNote:
+    'Form membuka aplikasi email Anda (mailto). Tidak ada data yang disimpan di server.',
 
   // Footer / misc
   builtNote: 'Dibuat dengan React & Tailwind CSS.',
@@ -124,16 +163,22 @@ const en: UiStrings = {
   logoAria: '{name} — back to top',
   navItems: [
     { id: 'tentang', label: 'About' },
-    { id: 'keahlian', label: 'Skills' },
-    { id: 'proyek', label: 'Projects' },
-    { id: 'pengalaman', label: 'Experience' },
     { id: 'layanan', label: 'Services' },
+    { id: 'proyek', label: 'Projects' },
+    { id: 'keahlian', label: 'Skills' },
+    { id: 'ai', label: 'AI' },
+    { id: 'pengalaman', label: 'Experience' },
     { id: 'kontak', label: 'Contact' },
   ],
   ctaContact: 'Contact Me',
   langAria: 'Switch language',
   langId: 'ID',
   langEn: 'EN',
+
+  // Version switcher
+  versionAria: 'Choose portfolio visual version',
+  versionTitle: 'Compare versions',
+  versionHint: 'Pick the visual style that matches your taste.',
 
   // Theme toggle
   themeSystem: 'System',
@@ -145,10 +190,30 @@ const en: UiStrings = {
 
   // Hero
   greeting: "Hi, I'm",
+  greetingElectric: "Hello, I'm",
+  heroRoleElectric: 'Full Stack Developer & AI Enthusiast',
+  heroHeadlineElectric: 'Turning Ideas Into Digital Experiences.',
   viewWork: 'View My Work',
+  viewWorkElectric: 'Explore My Work',
+  connectElectric: "Let's Connect",
   demoLabel: 'Live Demo',
   demoSuffix: '(opens in a new tab)',
   socialsAria: 'Social links',
+
+  // AI
+  aiEyebrow: 'AI & Innovation',
+  aiTitle: 'Exploring the Future with AI',
+  aiDesc:
+    'AI/LLM interests and integration experience grounded in real portfolio projects.',
+  aiCardApps: 'AI Application Development',
+  aiCardChatbot: 'AI Chatbot Integration',
+  aiCardLlm: 'LLM / API Integration',
+  aiCardAutomation: 'Intelligent Automation',
+  aiAssistantTitle: 'AI Portfolio Assistant',
+  aiDemoBadge: 'Demo',
+  aiDemoNote:
+    'This is a local portfolio-data demo — not a live LLM. No API keys in the frontend.',
+  aiAnswerLabel: 'Answer',
 
   // About
   aboutEyebrow: 'About',
@@ -188,7 +253,7 @@ const en: UiStrings = {
 
   // Services
   servicesEyebrow: 'Services',
-  servicesTitle: 'How I Can Help',
+  servicesTitle: 'What I Do',
   servicesDesc: 'Freelance services I can deliver remotely.',
 
   // GitHub
@@ -208,12 +273,25 @@ const en: UiStrings = {
   // Contact
   contactEyebrow: 'Contact',
   contactTitle: "Let's Work Together",
+  contactHeadline: "Let's Build Something Amazing Together.",
   contactDesc:
+    'Have an interesting project? Let’s build something great together.',
+  contactSideNote:
     'Got a project, need integration help, or want to brainstorm? Send a message — I usually reply within 24 hours.',
   sendEmail: 'Send Email',
+  sendMessage: 'Send Message',
   copyEmail: 'Copy email',
   copied: 'Copied!',
   copyFailed: 'Copy failed — copy manually',
+  formName: 'Name',
+  formEmail: 'Email',
+  formMessage: 'Message',
+  formTopics: 'Topics',
+  formNamePlaceholder: 'Your name',
+  formEmailPlaceholder: 'you@email.com',
+  formMessagePlaceholder: 'Tell me briefly about your project…',
+  formMailtoNote:
+    'This form opens your email client (mailto). No data is stored on a server.',
 
   // Footer / misc
   builtNote: 'Built with React & Tailwind CSS.',

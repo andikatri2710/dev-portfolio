@@ -1,5 +1,6 @@
 import { profile } from '../data/profile'
 import { useLanguage } from '../i18n/LanguageContext'
+import { BentoCard } from './BentoCard'
 import { Reveal } from './Reveal'
 import { SectionTitle } from './SectionTitle'
 
@@ -10,7 +11,7 @@ export function About() {
     <section
       id="tentang"
       aria-labelledby="about-title"
-      className="container-page scroll-mt-24 pb-20 md:pb-28"
+      className="container-page scroll-mt-24 pb-16 md:pb-24"
     >
       <SectionTitle
         id="about-title"
@@ -19,30 +20,27 @@ export function About() {
         align="left"
       />
 
-      <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-        <div className="space-y-5">
-          {profile.about.map((paragraph, i) => (
-            <Reveal key={i} delay={i * 70}>
-              <p className="leading-relaxed text-muted">{t(paragraph)}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={120}>
-          <dl className="grid grid-cols-2 gap-4">
-            {profile.stats.map((stat) => (
-              <div
-                key={t(stat.label)}
-                className="card p-5 transition-all hover:-translate-y-1 hover:shadow-lg"
-              >
-                <dt className="text-sm text-muted">{t(stat.label)}</dt>
-                <dd className="mt-1 text-3xl font-extrabold text-gradient">
-                  {stat.value}
-                </dd>
-              </div>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Reveal className="md:col-span-2 lg:col-span-2 lg:row-span-2">
+          <BentoCard glow className="flex h-full flex-col gap-4 p-6 sm:p-8">
+            {profile.about.map((paragraph, i) => (
+              <p key={i} className="leading-relaxed text-muted">
+                {t(paragraph)}
+              </p>
             ))}
-          </dl>
+          </BentoCard>
         </Reveal>
+
+        {profile.stats.map((stat, i) => (
+          <Reveal key={t(stat.label)} delay={(i + 1) * 70}>
+            <BentoCard className="flex h-full flex-col justify-between p-5 transition-transform hover:-translate-y-1 sm:p-6">
+              <p className="text-sm text-muted">{t(stat.label)}</p>
+              <p className="mt-3 font-display text-3xl font-bold text-gradient sm:text-4xl">
+                {stat.value}
+              </p>
+            </BentoCard>
+          </Reveal>
+        ))}
       </div>
     </section>
   )

@@ -12,7 +12,10 @@ export function Footer() {
           © {year} {profile.name}. {s.builtNote}
         </p>
         <nav aria-label={s.navAria}>
-          <a href="#top" className="text-sm font-medium text-muted hover:text-primary">
+          <a
+            href="#top"
+            className="text-sm font-medium text-muted transition-colors hover:text-primary"
+          >
             {s.backToTopLink}
           </a>
         </nav>
