@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://andikatri2710.github.io/AndikaTriH/sitemap.xml
+Sitemap: https://andikatri2710.github.io/dev-portfolio/sitemap.xml

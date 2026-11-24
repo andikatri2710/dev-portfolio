@@ -32,7 +32,7 @@
 ---
 
 Portofolio personal developer yang di-deploy ke **GitHub Pages**
-(`https://andikatri2710.github.io/AndikaTriH/`).
+(`https://andikatri2710.github.io/dev-portfolio/`).
 
 Bahasa konten: **Indonesia & English** — bisa ditukar lewat toggle ID/EN di navbar (tersimpan di `localStorage`). Target: HRD, klien freelance, dan kolaborator.
 
@@ -78,7 +78,7 @@ Workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) build dan 
 1. Push repo ini ke branch `main` (sudah terhubung ke `origin`).
 2. **Settings → Pages → Source: GitHub Actions**.
 3. Tab **Actions** — tunggu job `Deploy to GitHub Pages` selesai.
-4. Selesai — situs tampil di `https://andikatri2710.github.io/AndikaTriH/`.
+4. Selesai — situs tampil di `https://andikatri2710.github.io/dev-portfolio/`.
 
 Build memakai `base: './'` (path relatif), jadi situs tetap benar baik di URL root
 maupun di subpath (`username.github.io/nama-repo/`) tanpa konfigurasi tambahan.
@@ -90,7 +90,7 @@ pendek — cukup push ke repo itu, `base './'` tidak perlu diubah.
 > dipakai apa adanya untuk kedua bahasa (nama, tech, nama perusahaan).
 >
 > URL absolut di `index.html` (canonical, og:url, og:image), `public/robots.txt`,
-> dan `public/sitemap.xml` saat ini mengarah ke `andikatri2710.github.io/AndikaTriH/`.
+> dan `public/sitemap.xml` saat ini mengarah ke `andikatri2710.github.io/dev-portfolio/`.
 > Kalau pindah ke repo lain, perbarui keempat file itu.
 
 ## Mengubah Konten
@@ -122,7 +122,7 @@ chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1200,630 \
 ## Struktur
 
 ```text
-AndikaTriH/
+dev-portfolio/
 ├── public/            # favicon, robots, sitemap, og-image, cv/
 ├── src/
 │   ├── components/    # Navbar, Hero, About, Skills, Projects, ...
