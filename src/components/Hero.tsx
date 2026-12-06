@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin } from 'lucide-react'
+import { ArrowRight, Download, MapPin } from 'lucide-react'
 import { profile } from '../data/profile'
 import { socials } from '../data/socials'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -8,17 +8,18 @@ import { Reveal } from './Reveal'
 
 export function Hero() {
   const { s, t } = useLanguage()
+  const cvHref = `${import.meta.env.BASE_URL}${profile.cvPath}`
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="container-page relative pt-24 pb-14 md:pt-28 md:pb-16">
+      <div className="container-page relative pt-20 pb-10 md:pt-28 md:pb-16">
         <Reveal>
           <div className="grid gap-4 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
-            <BentoCard glow className="p-7 sm:p-9 lg:col-span-7 lg:row-span-2">
-              {profile.availableForFreelance ? (
-                <p className="mb-5 inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
+            <BentoCard glow className="p-6 sm:p-9 lg:col-span-7 lg:row-span-2">
+              {profile.showAvailability ? (
+                <p className="mb-4 inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary sm:mb-5">
                   <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-70 motion-safe:animate-ping" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
                   </span>
                   {t(profile.availabilityLabel)}
@@ -31,20 +32,20 @@ export function Hero() {
 
               <h1
                 id="hero-title"
-                className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+                className="font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl"
               >
                 <span className="text-gradient">{profile.name}</span>
               </h1>
 
-              <p className="mt-4 text-lg font-semibold text-fg-soft sm:text-xl">
+              <p className="mt-3 text-base font-semibold text-fg-soft sm:mt-4 sm:text-xl">
                 {s.heroRoleElectric}
               </p>
 
-              <p className="mt-3 font-display text-xl font-bold text-fg sm:text-2xl">
+              <p className="mt-2 hidden font-display text-xl font-bold text-fg sm:mt-3 sm:block sm:text-2xl">
                 {s.heroHeadlineElectric}
               </p>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:mt-4 sm:text-base">
                 {t(profile.tagline)}
               </p>
 
@@ -53,7 +54,7 @@ export function Hero() {
                 {profile.location}
               </p>
 
-              <ul className="mt-5 flex flex-wrap gap-2" aria-hidden="true">
+              <ul className="mt-4 hidden flex-wrap gap-2 sm:flex" aria-hidden="true">
                 {['Laravel', 'Vue.js', 'REST API', 'AI Chatbot', 'Omnichannel'].map((tag) => (
                   <li
                     key={tag}
@@ -64,7 +65,7 @@ export function Hero() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
                 <a
                   href="#proyek"
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-contrast transition-all hover:bg-primary-strong"
@@ -73,14 +74,17 @@ export function Hero() {
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </a>
                 <a
-                  href="#kontak"
+                  href={cvHref}
+                  download
+                  aria-label={s.downloadCvAria}
                   className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-fg transition-all hover:border-primary hover:text-primary"
                 >
-                  {s.connectElectric}
+                  <Download aria-hidden="true" className="h-4 w-4" />
+                  {s.downloadCv}
                 </a>
               </div>
 
-              <ul className="mt-8 flex items-center gap-2" aria-label={s.socialsAria}>
+              <ul className="mt-6 flex items-center gap-2 sm:mt-8" aria-label={s.socialsAria}>
                 {socials.map(({ label, url, icon: Icon }) => (
                   <li key={label}>
                     <a
@@ -100,7 +104,7 @@ export function Hero() {
 
             <BentoCard
               glow
-              className="relative min-h-[18rem] overflow-hidden bg-gradient-to-br from-[#eff6ff] via-white to-[#dbeafe] lg:col-span-5 lg:row-span-2 lg:min-h-full"
+              className="relative hidden min-h-[18rem] overflow-hidden bg-gradient-to-br from-[#eff6ff] via-white to-[#dbeafe] sm:block lg:col-span-5 lg:row-span-2 lg:min-h-full"
             >
               <HeroElectricVisual />
             </BentoCard>
@@ -108,7 +112,7 @@ export function Hero() {
             {profile.stats.map((stat) => (
               <BentoCard
                 key={t(stat.label)}
-                className="flex flex-col justify-between p-5 lg:col-span-3"
+                className="flex flex-col justify-between p-5 lg:col-span-4"
               >
                 <p className="text-xs font-semibold tracking-wide text-muted uppercase">
                   {t(stat.label)}

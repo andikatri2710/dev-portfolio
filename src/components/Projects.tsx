@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, ExternalLink, Layers } from 'lucide-react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { GithubIcon } from './brand/GithubIcon'
 import { projectCategories, projects } from '../data/projects'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -9,6 +9,15 @@ import { Reveal } from './Reveal'
 import { SectionTitle } from './SectionTitle'
 import { cn } from '../utils/cn'
 import type { Project } from '../types'
+
+function CaseBlock({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <p className="mb-1.5 text-xs font-bold tracking-wider text-muted uppercase">{label}</p>
+      <div className="text-sm leading-relaxed text-fg-soft">{children}</div>
+    </div>
+  )
+}
 
 function FeaturedProject({
   project,
@@ -29,11 +38,11 @@ function FeaturedProject({
   const totalPad = String(total).padStart(2, '0')
 
   return (
-    <BentoCard glow className="overflow-hidden">
+    <BentoCard glow className="overflow-hidden" as="article">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-7">
         <div>
           <p className="text-xs font-semibold tracking-wide text-muted uppercase">
-            {s.categories[project.category]} · {t(project.role)}
+            {s.categories[project.category]} · {t(project.period)}
           </p>
           <h3 className="mt-1 font-display text-xl font-bold sm:text-2xl">{title}</h3>
         </div>
@@ -44,7 +53,7 @@ function FeaturedProject({
           <button
             type="button"
             onClick={onPrev}
-            aria-label="Previous project"
+            aria-label={s.prevProject}
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface-2 text-muted hover:border-primary hover:text-primary"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -52,7 +61,7 @@ function FeaturedProject({
           <button
             type="button"
             onClick={onNext}
-            aria-label="Next project"
+            aria-label={s.nextProject}
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface-2 text-muted hover:border-primary hover:text-primary"
           >
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -60,40 +69,10 @@ function FeaturedProject({
         </div>
       </div>
 
-      <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
-        <div className="relative min-h-52 border-b border-line bg-gradient-to-br from-accent/20 via-surface to-primary/10 lg:min-h-72 lg:border-r lg:border-b-0">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={title}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full min-h-52 flex-col items-center justify-center gap-3 p-6 lg:min-h-72">
-              <Layers aria-hidden="true" className="h-14 w-14 text-primary/50" />
-              <p className="text-center text-sm text-muted">{t(project.period)}</p>
-            </div>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-5 p-5 sm:p-7">
-          <p className="text-sm leading-relaxed text-muted">{t(project.description)}</p>
-
-          <div>
-            <p className="mb-3 text-xs font-bold tracking-wider text-muted uppercase">
-              {s.featuresTitle}
-            </p>
-            <ul className="space-y-2.5">
-              {project.features.slice(0, 4).map((feature) => (
-                <li key={t(feature)} className="flex items-start gap-2.5 text-sm text-fg-soft">
-                  <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  {t(feature)}
-                </li>
-              ))}
-            </ul>
-          </div>
-
+      <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-2">
+        <CaseBlock label={s.caseProblem}>{t(project.problem)}</CaseBlock>
+        <CaseBlock label={s.caseRole}>{t(project.role)}</CaseBlock>
+        <CaseBlock label={s.caseStack}>
           <ul
             className="flex flex-wrap gap-1.5"
             aria-label={fmt(s.techAria, { name: title })}
@@ -107,35 +86,38 @@ function FeaturedProject({
               </li>
             ))}
           </ul>
+        </CaseBlock>
+        <CaseBlock label={s.caseImpact}>{t(project.impact)}</CaseBlock>
+      </div>
 
-          <div className="mt-auto flex flex-wrap items-center gap-3 pt-1">
-            {project.github ? (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-contrast"
-              >
-                <GithubIcon className="h-4 w-4" />
-                {s.githubOpen}
-              </a>
-            ) : null}
-            {project.demo ? (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-              >
-                <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                {s.demoLabel}
-              </a>
-            ) : null}
-            {!project.github && !project.demo ? (
-              <span className="text-xs text-muted">{s.internalNote}</span>
-            ) : null}
-          </div>
-        </div>
+      <div className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-4 sm:px-7">
+        {project.github ? (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-contrast"
+          >
+            <GithubIcon className="h-4 w-4" />
+            {s.githubOpen}
+            <span className="sr-only"> {s.githubSuffix}</span>
+          </a>
+        ) : null}
+        {project.demo ? (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+          >
+            <ExternalLink aria-hidden="true" className="h-4 w-4" />
+            {s.demoLabel}
+            <span className="sr-only"> {s.demoSuffix}</span>
+          </a>
+        ) : null}
+        {!project.github && !project.demo ? (
+          <span className="text-xs text-muted">{s.internalNote}</span>
+        ) : null}
       </div>
     </BentoCard>
   )
@@ -206,7 +188,8 @@ export function Projects() {
             onPrev={() =>
               setIndex((i) => (i - 1 + visible.length) % visible.length)
             }
-            onNext={() => setIndex((i) => (i + 1) % visible.length)}
+            onNext={() => setIndex((i) => (i + 1) % visible.length)
+            }
           />
         </Reveal>
       )}

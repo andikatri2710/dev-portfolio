@@ -6,14 +6,21 @@ export const profile = {
   role: 'Full Stack Developer | AI Integration',
   location: 'Kemayoran, Jakarta Raya, Indonesia',
   email: 'andikatri2710@gmail.com',
+  /** Relative to site root (GitHub Pages `base: './'`). */
+  cvPath: 'cv/Andika-Tri-Handoyo-CV.pdf',
+  /**
+   * WhatsApp E.164 without '+'. Empty until provided.
+   * Example: '62812xxxxxxxx' → https://wa.me/62812xxxxxxxx
+   */
+  whatsappE164: '',
   tagline: {
     id: 'Saya membangun aplikasi web, integrasi API, dan produk digital yang andal.',
     en: 'I build web applications, API integrations, and reliable digital products.',
   } satisfies L10n,
-  availableForFreelance: true,
+  showAvailability: true,
   availabilityLabel: {
-    id: 'Tersedia untuk proyek freelance',
-    en: 'Available for freelance work',
+    id: 'Terbuka untuk full-time & freelance',
+    en: 'Open to full-time & freelance',
   } satisfies L10n,
   about: [
     {
@@ -25,15 +32,14 @@ export const profile = {
       en: 'Today I focus on omnichannel messaging platforms, AI chatbot management, and API integrations (WhatsApp, Telegram, Instagram, Facebook, TikTok, and marketplaces) — with an emphasis on reliability, code clarity, and measurable business results.',
     },
     {
-      id: 'Saya terbuka untuk kolaborasi, proyek freelance, dan diskusi seputar web development serta AI.',
-      en: 'I am open to collaboration, freelance projects, and discussions about web development and AI.',
+      id: 'Saya terbuka untuk posisi full-time dan proyek freelance: membangun produk web, integrasi API, dan solusi AI chatbot/omnichannel bersama tim atau klien.',
+      en: 'I am open to full-time roles and freelance projects: building web products, API integrations, and AI chatbot/omnichannel solutions with a team or a client.',
     },
   ] satisfies L10n[],
   stats: [
     { value: '5+', label: { id: 'Tahun pengalaman', en: 'Years of experience' } },
     { value: '6+', label: { id: 'Platform terintegrasi', en: 'Integrated platforms' } },
     { value: '3', label: { id: 'Perusahaan', en: 'Companies' } },
-    { value: '2', label: { id: 'Fokus: Web & AI', en: 'Focus: Web & AI' } },
   ] satisfies Stat[],
 }
 

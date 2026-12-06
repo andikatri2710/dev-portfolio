@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react'
+import { Mail, MessageCircle } from 'lucide-react'
 import { GithubIcon } from '../components/brand/GithubIcon'
 import { LinkedinIcon } from '../components/brand/LinkedinIcon'
 import { profile } from './profile'
@@ -24,6 +24,20 @@ export const socials: SocialLink[] = [
     icon: Mail,
   },
 ]
+
+/** Set `profile.whatsappE164` to enable the WhatsApp contact card. */
+export const whatsappUrl = profile.whatsappE164
+  ? `https://wa.me/${profile.whatsappE164}`
+  : ''
+
+export const whatsappSocial: SocialLink | null = whatsappUrl
+  ? {
+      label: 'WhatsApp',
+      handle: `+${profile.whatsappE164}`,
+      url: whatsappUrl,
+      icon: MessageCircle,
+    }
+  : null
 
 /** GitHub username used by the GitHub section (no token needed, public API). */
 export const githubUsername = 'andikatri2710'

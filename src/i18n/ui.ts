@@ -26,15 +26,10 @@ const id = {
   ],
   ctaContact: 'Hubungi Saya',
   demoLabel: 'Live Demo',
-  demoSuffix: '(opens in a new tab)',
+  demoSuffix: '(buka di tab baru)',
   langAria: 'Ganti bahasa',
   langId: 'ID',
   langEn: 'EN',
-
-  // Version switcher
-  versionAria: 'Pilih versi tampilan portfolio',
-  versionTitle: 'Bandingkan versi',
-  versionHint: 'Pilih gaya visual yang paling sesuai selera Anda.',
 
   // Theme toggle
   themeSystem: 'Ikuti sistem',
@@ -46,27 +41,29 @@ const id = {
 
   // Hero
   greeting: 'Halo, saya',
-  greetingElectric: "Hello, I'm",
+  greetingElectric: 'Halo, saya',
   heroRoleElectric: 'Full Stack Developer & AI Enthusiast',
-  heroHeadlineElectric: 'Turning Ideas Into Digital Experiences.',
+  heroHeadlineElectric: 'Mengubah ide menjadi pengalaman digital.',
   viewWork: 'Lihat Proyek',
   viewWorkElectric: 'Explore My Work',
-  connectElectric: "Let's Connect",
+  downloadCv: 'Download CV',
+  downloadCvAria: 'Unduh CV Andika Tri Handoyo (PDF)',
   socialsAria: 'Tautan sosial',
+  heroVisualStatus: 'Membangun solusi yang lebih cerdas',
 
   // AI
-  aiEyebrow: 'AI & Innovation',
-  aiTitle: 'Exploring the Future with AI',
+  aiEyebrow: 'AI & Inovasi',
+  aiTitle: 'Eksplorasi masa depan dengan AI',
   aiDesc:
     'Ketertarikan dan pengalaman integrasi AI/LLM berdasarkan project nyata di portfolio.',
-  aiCardApps: 'AI Application Development',
-  aiCardChatbot: 'AI Chatbot Integration',
-  aiCardLlm: 'LLM / API Integration',
-  aiCardAutomation: 'Intelligent Automation',
-  aiAssistantTitle: 'AI Portfolio Assistant',
+  aiCardApps: 'Pengembangan aplikasi AI',
+  aiCardChatbot: 'Integrasi AI chatbot',
+  aiCardLlm: 'Integrasi LLM / API',
+  aiCardAutomation: 'Otomasi cerdas',
+  aiAssistantTitle: 'Asisten portofolio AI',
   aiDemoBadge: 'Demo',
   aiDemoNote:
-    'Ini demo berbasis data portfolio lokal — bukan LLM live. Tidak ada API key di frontend.',
+    'Ini demo berbasis data portfolio lokal.',
   aiAnswerLabel: 'Jawaban',
 
   // About
@@ -88,6 +85,12 @@ const id = {
   filterAria: 'Filter kategori proyek',
   filterAll: 'Semua',
   featuresTitle: 'Fitur utama',
+  caseProblem: 'Masalah',
+  caseRole: 'Peran saya',
+  caseStack: 'Stack',
+  caseImpact: 'Hasil / dampak',
+  prevProject: 'Proyek sebelumnya',
+  nextProject: 'Proyek berikutnya',
   internalNote: 'Proyek internal — tautan tidak dipublikasikan',
   projectsEmpty: 'Belum ada proyek pada kategori ini.',
   githubSuffix: 'di GitHub (tab baru)',
@@ -107,7 +110,8 @@ const id = {
   // Services
   servicesEyebrow: 'Layanan',
   servicesTitle: 'Yang Bisa Saya Bantu',
-  servicesDesc: 'Layanan freelance yang bisa langsung dikerjakan dari jarak jauh.',
+  servicesDesc:
+    'Yang bisa saya kerjakan dalam peran full-time atau sebagai freelancer jarak jauh.',
 
   // GitHub
   githubEyebrow: 'GitHub',
@@ -126,25 +130,21 @@ const id = {
   // Contact
   contactEyebrow: 'Kontak',
   contactTitle: 'Mari Bekerja Sama',
-  contactHeadline: "Let's Build Something Amazing Together.",
+  contactHeadline: 'Mari bangun sesuatu yang andal bersama.',
   contactDesc:
-    'Punya proyek menarik? Mari bangun sesuatu yang hebat bersama.',
+    'Terbuka untuk peran full-time dan proyek freelance. Recruiter dan klien — silakan hubungi saya.',
   contactSideNote:
-    'Punya proyek, butuh bantuan integrasi, atau ingin diskusi ide? Kirim pesan — saya biasanya membalas dalam 1×24 jam.',
+    'Butuh developer full-time, bantuan integrasi, atau diskusi produk? Kirim pesan — saya biasanya membalas dalam 1×24 jam.',
+  whatsapp: 'WhatsApp',
+  whatsappTodo: 'TODO: +62 857-8225-0228',
+  whatsappMessage: 'Halo Andika, saya melihat portofolio Anda dan ingin berdiskusi.',
   sendEmail: 'Kirim Email',
   sendMessage: 'Kirim Pesan',
   copyEmail: 'Salin email',
   copied: 'Tersalin!',
   copyFailed: 'Gagal menyalin — salin manual',
-  formName: 'Nama',
-  formEmail: 'Email',
-  formMessage: 'Pesan',
-  formTopics: 'Topik',
-  formNamePlaceholder: 'Nama Anda',
-  formEmailPlaceholder: 'you@email.com',
-  formMessagePlaceholder: 'Ceritakan singkat tentang proyek Anda…',
   formMailtoNote:
-    'Form membuka aplikasi email Anda (mailto). Tidak ada data yang disimpan di server.',
+    'Tautan email membuka aplikasi email Anda (mailto). Tidak ada data yang disimpan di server.',
 
   // Footer / misc
   builtNote: 'Dibuat dengan React & Tailwind CSS.',
@@ -175,11 +175,6 @@ const en: UiStrings = {
   langId: 'ID',
   langEn: 'EN',
 
-  // Version switcher
-  versionAria: 'Choose portfolio visual version',
-  versionTitle: 'Compare versions',
-  versionHint: 'Pick the visual style that matches your taste.',
-
   // Theme toggle
   themeSystem: 'System',
   themeLight: 'Light',
@@ -195,10 +190,12 @@ const en: UiStrings = {
   heroHeadlineElectric: 'Turning Ideas Into Digital Experiences.',
   viewWork: 'View My Work',
   viewWorkElectric: 'Explore My Work',
-  connectElectric: "Let's Connect",
+  downloadCv: 'Download CV',
+  downloadCvAria: 'Download Andika Tri Handoyo CV (PDF)',
   demoLabel: 'Live Demo',
   demoSuffix: '(opens in a new tab)',
   socialsAria: 'Social links',
+  heroVisualStatus: 'Building smarter solutions',
 
   // AI
   aiEyebrow: 'AI & Innovation',
@@ -212,7 +209,7 @@ const en: UiStrings = {
   aiAssistantTitle: 'AI Portfolio Assistant',
   aiDemoBadge: 'Demo',
   aiDemoNote:
-    'This is a local portfolio-data demo — not a live LLM. No API keys in the frontend.',
+    'This is a local portfolio-data demo.',
   aiAnswerLabel: 'Answer',
 
   // About
@@ -234,6 +231,12 @@ const en: UiStrings = {
   filterAria: 'Filter project categories',
   filterAll: 'All',
   featuresTitle: 'Key features',
+  caseProblem: 'Problem',
+  caseRole: 'My role',
+  caseStack: 'Stack',
+  caseImpact: 'Outcome / impact',
+  prevProject: 'Previous project',
+  nextProject: 'Next project',
   internalNote: 'Internal project — links not published',
   projectsEmpty: 'No projects in this category yet.',
   githubSuffix: 'on GitHub (opens in a new tab)',
@@ -254,7 +257,8 @@ const en: UiStrings = {
   // Services
   servicesEyebrow: 'Services',
   servicesTitle: 'What I Do',
-  servicesDesc: 'Freelance services I can deliver remotely.',
+  servicesDesc:
+    'What I can deliver in a full-time role or as a remote freelancer.',
 
   // GitHub
   githubEyebrow: 'GitHub',
@@ -273,25 +277,21 @@ const en: UiStrings = {
   // Contact
   contactEyebrow: 'Contact',
   contactTitle: "Let's Work Together",
-  contactHeadline: "Let's Build Something Amazing Together.",
+  contactHeadline: "Let's build something reliable together.",
   contactDesc:
-    'Have an interesting project? Let’s build something great together.',
+    'Open to full-time roles and freelance projects. Recruiters and clients — get in touch.',
   contactSideNote:
-    'Got a project, need integration help, or want to brainstorm? Send a message — I usually reply within 24 hours.',
+    'Hiring a full-time developer, need an integration, or want to discuss a product? Send a message — I usually reply within 24 hours.',
+  whatsapp: 'WhatsApp',
+  whatsappTodo: 'TODO: +62 857-8225-0228',
+  whatsappMessage: 'Hi Andika, I saw your portfolio and would like to discuss an opportunity.',
   sendEmail: 'Send Email',
   sendMessage: 'Send Message',
   copyEmail: 'Copy email',
   copied: 'Copied!',
   copyFailed: 'Copy failed — copy manually',
-  formName: 'Name',
-  formEmail: 'Email',
-  formMessage: 'Message',
-  formTopics: 'Topics',
-  formNamePlaceholder: 'Your name',
-  formEmailPlaceholder: 'you@email.com',
-  formMessagePlaceholder: 'Tell me briefly about your project…',
   formMailtoNote:
-    'This form opens your email client (mailto). No data is stored on a server.',
+    'The email link opens your email client (mailto). No data is stored on a server.',
 
   // Footer / misc
   builtNote: 'Built with React & Tailwind CSS.',

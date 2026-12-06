@@ -8,16 +8,16 @@ export const experiences: ExperienceItem[] = [
     location: 'Jakarta, Indonesia',
     highlights: [
       {
-        id: 'Mengembangkan fitur full stack untuk produk web perusahaan',
-        en: 'Building full-stack features for the company web product',
+        id: 'Membangun dan merilis fitur full stack untuk produk web perusahaan (Laravel, Vue.js, MySQL).',
+        en: 'Built and shipped full-stack features for the company web product (Laravel, Vue.js, MySQL).',
       },
       {
-        id: 'Merancang endpoint REST API dan integrasi layanan pihak ketiga',
-        en: 'Designing REST API endpoints and third-party service integrations',
+        id: 'Merancang endpoint REST API dan menghubungkan layanan pihak ketiga ke alur produk.',
+        en: 'Designed REST API endpoints and connected third-party services into the product flow.',
       },
       {
-        id: 'Menjaga kualitas kode: review, perbaikan bug, dan optimasi performa',
-        en: 'Maintaining code quality: reviews, bug fixes, and performance tuning',
+        id: 'Menjaga kualitas rilis lewat code review, perbaikan bug, dan penyetelan performa. TODO: dampak terukur (waktu rilis / bug / performa) bila ada.',
+        en: 'Protected release quality through code reviews, bug fixes, and performance tuning. TODO: add measurable impact (lead time / bugs / performance) if available.',
       },
     ],
     technologies: ['Laravel', 'PHP', 'Vue.js', 'REST API', 'MySQL'],
@@ -29,16 +29,16 @@ export const experiences: ExperienceItem[] = [
     location: 'Jakarta, Indonesia',
     highlights: [
       {
-        id: 'Membangun dan mengembangkan platform omnichannel messaging',
-        en: 'Built and developed the omnichannel messaging platform',
+        id: 'Membangun platform omnichannel messaging yang menyatukan percakapan pelanggan ke satu inbox tim.',
+        en: 'Built an omnichannel messaging platform that unifies customer conversations into one team inbox.',
       },
       {
-        id: 'Mengintegrasikan AI chatbot serta API WhatsApp, Telegram, Instagram, Facebook, TikTok, dan marketplace',
-        en: 'Integrated AI chatbots plus WhatsApp, Telegram, Instagram, Facebook, TikTok, and marketplace APIs',
+        id: 'Mengintegrasikan AI chatbot serta API WhatsApp, Telegram, Instagram, Facebook, TikTok, dan marketplace.',
+        en: 'Integrated AI chatbots plus WhatsApp, Telegram, Instagram, Facebook, TikTok, and marketplace APIs.',
       },
       {
-        id: 'Mengotomasi proses bisnis dan analisis data untuk kebutuhan operasional',
-        en: 'Automated business processes and data analysis for operations',
+        id: 'Mengotomasi alur operasional dan analisis data agar tim tidak mengerjakan proses berulang secara manual. TODO: dampak terukur (waktu respons / volume pesan / tiket) bila ada.',
+        en: 'Automated operational workflows and data analysis so teams spend less time on repetitive manual work. TODO: add measurable impact (response time / message volume / tickets) if available.',
       },
     ],
     technologies: ['Laravel', 'Vue.js', 'JavaScript', 'REST API', 'Webhook', 'MySQL'],
@@ -50,16 +50,16 @@ export const experiences: ExperienceItem[] = [
     location: 'Jakarta, Indonesia',
     highlights: [
       {
-        id: 'Mengembangkan dan memelihara sistem web internal rumah sakit',
-        en: 'Developed and maintained the hospital internal web system',
+        id: 'Mengembangkan dan memelihara sistem web internal rumah sakit dengan PHP, JavaScript, jQuery, dan MySQL.',
+        en: 'Developed and maintained the hospital internal web system with PHP, JavaScript, jQuery, and MySQL.',
       },
       {
-        id: 'Menulis query SQL untuk kebutuhan laporan dan data',
-        en: 'Wrote SQL queries for reporting and data needs',
+        id: 'Menulis query SQL untuk laporan operasional agar data tidak dikumpulkan dari proses manual.',
+        en: 'Wrote SQL queries for operational reports so data did not have to be assembled by hand.',
       },
       {
-        id: 'Menangani perbaikan bug dan penyesuaian fitur sesuai kebutuhan pengguna',
-        en: 'Handled bug fixes and feature adjustments based on user needs',
+        id: 'Menyelesaikan perbaikan bug dan penyesuaian fitur berdasarkan kebutuhan pengguna. TODO: dampak terukur (waktu laporan / error) bila ada.',
+        en: 'Delivered bug fixes and feature changes based on user needs. TODO: add measurable impact (report turnaround / errors) if available.',
       },
     ],
     technologies: ['PHP', 'JavaScript', 'jQuery', 'MySQL'],

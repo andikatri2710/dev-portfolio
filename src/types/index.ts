@@ -26,6 +26,8 @@ export interface Project {
   description: L10n
   problem: L10n
   solution: L10n
+  /** Outcome; use TODO when a metric is not available. */
+  impact: L10n
   role: L10n
   period: L10n
   technologies: L10n[]

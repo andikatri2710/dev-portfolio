@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { useLanguage } from '../i18n/LanguageContext'
 
 /**
  * Chip positions stay in the outer frame (corners / edges).
@@ -15,6 +16,7 @@ const STACK = [
 
 /** Floating chips like before, but kept outside the orb so nothing is covered. */
 export function HeroElectricVisual() {
+  const { s } = useLanguage()
   const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -115,7 +117,7 @@ export function HeroElectricVisual() {
       {/* Status — top center, above everything */}
       <div className="absolute top-3 left-1/2 z-30 -translate-x-1/2">
         <span className="whitespace-nowrap rounded-full border border-[#bfdbfe] bg-white px-3 py-1 text-[10px] font-bold text-[#2563eb] shadow-md">
-          ● Building smarter solutions
+          ● {s.heroVisualStatus}
         </span>
       </div>
 

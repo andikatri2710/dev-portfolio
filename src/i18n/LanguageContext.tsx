@@ -23,7 +23,19 @@ interface LanguageValue {
 
 const LanguageContext = createContext<LanguageValue | null>(null)
 
+function readQueryLang(): Lang | null {
+  try {
+    const value = new URLSearchParams(window.location.search).get('lang')
+    if (value === 'id' || value === 'en') return value
+  } catch {
+    /* URL unavailable */
+  }
+  return null
+}
+
 function getStoredLang(): Lang {
+  const fromQuery = readQueryLang()
+  if (fromQuery) return fromQuery
   try {
     const value = localStorage.getItem(STORAGE_KEY)
     if (value === 'id' || value === 'en') return value
@@ -47,6 +59,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {
       /* storage unavailable */
+    }
+    try {
+      const url = new URL(window.location.href)
+      if (next === 'id') url.searchParams.delete('lang')
+      else url.searchParams.set('lang', next)
+      window.history.replaceState({}, '', url)
+    } catch {
+      /* history unavailable */
     }
   }, [])
 

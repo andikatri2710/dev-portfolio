@@ -21,6 +21,10 @@ export const projects: Project[] = [
       id: 'Satu aplikasi Laravel dengan tiga merek (StokKu, eNotaku, UsahaKu Pro): daftar gratis per produk, upgrade Pro menyatukan kedua modul dalam satu panel — pelanggan bersama, nota bisa memotong stok, dan omzet gabungan dalam satu tagihan.',
       en: 'One Laravel application with three brands (StokKu, eNotaku, UsahaKu Pro): free signup per product, and a Pro upgrade unifies both modules in one panel — shared customers, invoices that deduct stock, and combined revenue in a single bill.',
     },
+    impact: {
+      id: 'UMKM memakai satu panel untuk stok, kasir, dan nota jasa, dengan pelanggan bersama dan omzet gabungan. TODO: dampak terukur (pengguna aktif / transaksi / waktu operasional) bila ada.',
+      en: 'MSMEs run inventory, POS, and service invoices in one panel, with shared customers and combined revenue. TODO: add measurable impact (active users / transactions / time saved) if available.',
+    },
     role: 'Full Stack Developer',
     period: { id: '2026 – Sekarang', en: '2026 – Present' },
     technologies: ['Laravel', 'Tailwind CSS', 'Alpine.js', 'Midtrans', 'QR Code'],
@@ -54,6 +58,10 @@ export const projects: Project[] = [
     solution: {
       id: 'Satu dashboard terpadu dengan routing pesan ke agen, template balasan, dan statistik percakapan.',
       en: 'One unified dashboard with message routing to agents, reply templates, and conversation analytics.',
+    },
+    impact: {
+      id: 'Tim CS menangani WhatsApp, Instagram, Facebook, dan TikTok dari satu inbox, bukan banyak dashboard. TODO: dampak terukur (waktu respons / percakapan terlewat) bila ada.',
+      en: 'Support teams handle WhatsApp, Instagram, Facebook, and TikTok from one inbox instead of many dashboards. TODO: add measurable impact (response time / missed conversations) if available.',
     },
     role: 'Full Stack Developer',
     period: '2022 – 2025',
@@ -89,6 +97,10 @@ export const projects: Project[] = [
       id: 'Chatbot AI yang menjawab otomatis berdasarkan knowledge base, dengan handover ke manusia saat dibutuhkan.',
       en: 'An AI chatbot that answers automatically from a knowledge base, with handover to a human when needed.',
     },
+    impact: {
+      id: 'Pertanyaan rutin bisa dijawab otomatis di luar jam kerja, dengan opsi serah ke agen manusia. TODO: dampak terukur (tiket terotomasi / jam hemat) bila ada.',
+      en: 'Routine questions can be answered automatically after hours, with an option to hand over to a human agent. TODO: add measurable impact (automated tickets / hours saved) if available.',
+    },
     role: 'Full Stack Developer',
     period: '2024 – 2025',
     technologies: ['Laravel', 'PHP', 'AI/LLM API', 'Webhook'],
@@ -123,6 +135,10 @@ export const projects: Project[] = [
       id: 'Satu hub integrasi dengan webhook receiver, sinkronisasi terjadwal, dan penanganan error yang tercatat.',
       en: 'A single integration hub with a webhook receiver, scheduled synchronization, and logged error handling.',
     },
+    impact: {
+      id: 'Pesanan dan notifikasi dari marketplace/media sosial masuk ke sistem internal lewat satu hub, bukan salin-tempel antar dashboard. TODO: dampak terukur (kanal / error sync) bila ada.',
+      en: 'Orders and notifications from marketplaces and social APIs land in internal systems through one hub instead of copy-paste across dashboards. TODO: add measurable impact (channels / sync errors) if available.',
+    },
     role: 'Full Stack Developer',
     period: '2023 – 2025',
     technologies: ['Laravel', 'REST API', 'Webhook', 'MySQL'],
@@ -156,6 +172,10 @@ export const projects: Project[] = [
     solution: {
       id: 'Aplikasi web dengan form terstruktur, role pengguna, dan cetak laporan.',
       en: 'A web application with structured forms, user roles, and printable reports.',
+    },
+    impact: {
+      id: 'Input data dan laporan rumah sakit berjalan lewat form dan generator laporan, bukan proses administratif yang sepenuhnya manual. TODO: dampak terukur (waktu laporan / kesalahan data) bila ada.',
+      en: 'Hospital data entry and reports run through structured forms and a report generator instead of fully manual admin work. TODO: add measurable impact (report turnaround / data errors) if available.',
     },
     role: 'Program Technician',
     period: '2021 – 2022',

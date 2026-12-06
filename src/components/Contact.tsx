@@ -1,11 +1,24 @@
 import { useState } from 'react'
-import { Check, Copy, Mail } from 'lucide-react'
+import { Check, Copy, Mail, MessageCircle } from 'lucide-react'
 import { profile } from '../data/profile'
-import { socials } from '../data/socials'
+import { socials, whatsappSocial } from '../data/socials'
 import { useLanguage } from '../i18n/LanguageContext'
 import { BentoCard } from './BentoCard'
 import { Reveal } from './Reveal'
 import { SectionTitle } from './SectionTitle'
+
+const WA_PHONE = '6285782250228' // tampilan di UI
+
+function toWaNumber(raw: string, countryCode = '62'): string {
+  const digits = raw.replace(/\D/g, '')
+  if (digits.startsWith('0')) return countryCode + digits.slice(1)
+  if (digits.startsWith(countryCode)) return digits
+  return countryCode + digits
+}
+
+function buildWaUrl(message: string): string {
+  return `https://wa.me/${toWaNumber(WA_PHONE)}?text=${encodeURIComponent(message)}`
+}
 
 export function Contact() {
   const { s } = useLanguage()
@@ -20,6 +33,11 @@ export function Contact() {
     }
     window.setTimeout(() => setCopyState('idle'), 2200)
   }
+
+  const extraLinks = [
+    ...socials.filter((link) => !link.url.startsWith('mailto:')),
+    ...(whatsappSocial ? [whatsappSocial] : []),
+  ]
 
   return (
     <section
@@ -54,7 +72,7 @@ export function Contact() {
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
-                  href={`mailto:${profile.email}`}
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent('Hello Andika — full-time / freelance')}`}
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-contrast transition-all hover:bg-primary-strong"
                 >
                   <Mail aria-hidden="true" className="h-4 w-4" />
@@ -85,28 +103,45 @@ export function Contact() {
             </div>
 
             <ul className="grid gap-3 border-t border-line p-6 sm:grid-cols-2 sm:p-8">
-              {socials
-                .filter((link) => !link.url.startsWith('mailto:'))
-                .map(({ label, handle, url, icon: Icon }) => (
-                  <li key={label}>
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-xl border border-line bg-surface-2 p-4 transition-all hover:-translate-y-0.5 hover:border-primary"
-                    >
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <Icon aria-hidden="true" className="h-4 w-4" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-semibold">{label}</span>
-                        {handle ? (
-                          <span className="block truncate text-xs text-muted">{handle}</span>
-                        ) : null}
-                      </span>
-                    </a>
-                  </li>
-                ))}
+              {extraLinks.map(({ label, handle, url, icon: Icon }) => (
+                <li key={label}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 rounded-xl border border-line bg-surface-2 p-4 transition-all hover:-translate-y-0.5 hover:border-primary"
+                  >
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <Icon aria-hidden="true" className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold">{label}</span>
+                      {handle ? (
+                        <span className="block truncate text-xs text-muted">{handle}</span>
+                      ) : null}
+                    </span>
+                  </a>
+                </li>
+              ))}
+              {whatsappSocial ? null : (
+                <li>
+                  <a
+                    href={buildWaUrl(s.whatsappMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${s.whatsapp}: ${WA_PHONE}`}
+                    className="flex items-center gap-3 rounded-xl border border-line bg-surface-2 p-4 transition-all hover:-translate-y-0.5 hover:border-primary"
+                  >
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold">{s.whatsapp}</span>
+                      <span className="block truncate text-xs text-muted">{WA_PHONE}</span>
+                    </span>
+                  </a>
+                </li>
+              )}
             </ul>
           </BentoCard>
         </Reveal>
