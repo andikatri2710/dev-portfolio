@@ -12,8 +12,8 @@ export const experiences: ExperienceItem[] = [
         en: 'Built and shipped full-stack features for the company web product (Laravel, Vue.js, MySQL).',
       },
       {
-        id: 'Merancang endpoint REST API dan menghubungkan layanan pihak ketiga ke alur produk.',
-        en: 'Designed REST API endpoints and connected third-party services into the product flow.',
+        id: 'Merancang endpoint REST API dan mengintegrasikan layanan pihak ketiga ke dalam alur produk, seperti WhatsApp, Telegram, Instagram, Facebook, TikTok, dan API marketplace.',
+        en: 'Designed REST API endpoints and integrated third-party services into the product flow, such as WhatsApp, Telegram, Instagram, Facebook, TikTok, and marketplace APIs.',
       },
       {
         id: 'Menjaga kualitas rilis lewat code review, perbaikan bug, dan penyetelan performa.',
@@ -45,12 +45,12 @@ export const experiences: ExperienceItem[] = [
     location: 'Jakarta, Indonesia',
     highlights: [
       {
-        id: 'Membangun platform omnichannel messaging yang menyatukan percakapan pelanggan ke satu inbox tim.',
+        id: 'Mengembangkan dan memelihara sistem platform omnichannel messaging yang menyatukan percakapan pelanggan ke satu inbox tim.',
         en: 'Built an omnichannel messaging platform that unifies customer conversations into one team inbox.',
       },
       {
-        id: 'Mengintegrasikan AI chatbot serta API WhatsApp, Telegram, Instagram, Facebook, TikTok, dan marketplace.',
-        en: 'Integrated AI chatbots plus WhatsApp, Telegram, Instagram, Facebook, TikTok, and marketplace APIs.',
+        id: 'Mengintegrasikan AI chatbot.',
+        en: 'Integrated AI chatbots.',
       },
       {
         id: 'Mengotomasi alur operasional dan analisis data agar tim tidak mengerjakan proses berulang secara manual.',
