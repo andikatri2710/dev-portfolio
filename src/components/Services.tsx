@@ -5,12 +5,12 @@ import { Reveal } from './Reveal'
 import { SectionTitle } from './SectionTitle'
 
 const ACCENT = [
-  'text-[#c8f542] bg-[#c8f542]/15',
-  'text-[#ff6b2c] bg-[#ff6b2c]/15',
-  'text-[#fbbf24] bg-[#fbbf24]/15',
-  'text-[#3b82f6] bg-[#3b82f6]/15',
-  'text-[#a3e635] bg-[#a3e635]/15',
-  'text-[#22d3ee] bg-[#22d3ee]/15',
+  'text-[#4338ca] bg-[#4338ca]/10',
+  'text-[#4f46e5] bg-[#4f46e5]/10',
+  'text-[#3730a3] bg-[#3730a3]/10',
+  'text-[#4f46e5] bg-[#4f46e5]/10',
+  'text-[#4338ca] bg-[#4338ca]/10',
+  'text-[#3730a3] bg-[#3730a3]/10',
 ] as const
 
 export function Services() {

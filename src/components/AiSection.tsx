@@ -91,10 +91,10 @@ export function AiSection() {
                   </li>
                 ))}
               </ul>
-              <div className="relative mt-8 flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#dbeafe] via-[#eff6ff] to-white">
+              <div className="relative mt-8 flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#e0e7ff] via-[#eef2ff] to-white">
                 <div className="electric-orb h-24 w-24 rounded-full" />
-                <div className="absolute inset-6 rounded-full border border-[#93c5fd]/60" />
-                <div className="absolute inset-12 rounded-full border border-dashed border-[#60a5fa]/50" />
+                <div className="absolute inset-6 rounded-full border border-[#a5b4fc]/60" />
+                <div className="absolute inset-12 rounded-full border border-dashed border-[#818cf8]/50" />
               </div>
             </BentoCard>
           </Reveal>

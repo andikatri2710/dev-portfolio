@@ -1,10 +1,18 @@
+import { lazy, Suspense } from 'react'
 import { ArrowRight, Download, MapPin } from 'lucide-react'
 import { profile } from '../data/profile'
 import { socials } from '../data/socials'
 import { useLanguage } from '../i18n/LanguageContext'
 import { BentoCard } from './BentoCard'
-import { HeroElectricVisual } from './HeroElectricVisual'
 import { Reveal } from './Reveal'
+import { TerminalPrompt } from './TerminalPrompt'
+
+// The comparison visual (and its canvas) loads after the hero text — it is
+// decorative, and keeping it out of the initial bundle speeds up LCP. The
+// surrounding card already reserves the space, so nothing shifts.
+const BeforeAfterHero = lazy(() =>
+  import('./BeforeAfterHero').then((module) => ({ default: module.BeforeAfterHero })),
+)
 
 export function Hero() {
   const { s, t } = useLanguage()
@@ -26,9 +34,10 @@ export function Hero() {
                 </p>
               ) : null}
 
-              <p className="mb-2 text-sm font-medium text-muted sm:text-base">
-                {s.greetingElectric}
-              </p>
+              <TerminalPrompt
+                command="$ whoami"
+                srText={`$ whoami — ${profile.name}, ${s.heroRoleElectric}`}
+              />
 
               <h1
                 id="hero-title"
@@ -104,9 +113,11 @@ export function Hero() {
 
             <BentoCard
               glow
-              className="relative hidden min-h-[18rem] overflow-hidden bg-gradient-to-br from-[#eff6ff] via-white to-[#dbeafe] sm:block lg:col-span-5 lg:row-span-2 lg:min-h-full"
+              className="relative min-h-[24rem] overflow-hidden lg:col-span-5 lg:row-span-2 lg:min-h-full"
             >
-              <HeroElectricVisual />
+              <Suspense fallback={null}>
+                <BeforeAfterHero />
+              </Suspense>
             </BentoCard>
 
             {profile.stats.map((stat) => (

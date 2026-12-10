@@ -7,7 +7,7 @@ import { profile } from '../data/profile'
 import { fmt } from '../i18n/ui'
 import { cn } from '../utils/cn'
 
-const SECTION_IDS = ['tentang', 'layanan', 'proyek', 'keahlian', 'ai', 'pengalaman', 'kontak']
+const SECTION_IDS = ['arsitektur', 'tentang', 'layanan', 'proyek', 'keahlian', 'ai', 'pengalaman', 'kontak']
 
 export function Navbar() {
   const { s } = useLanguage()
@@ -36,7 +36,7 @@ export function Navbar() {
         'fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all',
         scrolled || open
           ? 'border-line bg-bg/90 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)]'
-          : 'border-transparent bg-bg/50',
+          : 'border-transparent bg-bg/80',
       )}
     >
       <nav aria-label={s.navAria} className="container-page flex h-16 items-center justify-between">

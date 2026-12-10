@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AlertTriangle, ExternalLink, Star, Users } from 'lucide-react'
 import { GithubIcon } from './brand/GithubIcon'
 import { githubUsername } from '../data/socials'
@@ -32,11 +32,37 @@ const API = 'https://api.github.com'
 
 export function GithubSection() {
   const { s } = useLanguage()
+  const sectionRef = useRef<HTMLElement>(null)
   const [status, setStatus] = useState<Status>('loading')
   const [profile, setProfile] = useState<GithubProfile | null>(null)
   const [repos, setRepos] = useState<GithubRepo[]>([])
+  // Fetch only when the section is about to scroll into view, so the
+  // GitHub API requests never compete with the hero's first paint.
+  const [started, setStarted] = useState(false)
 
   useEffect(() => {
+    const element = sectionRef.current
+    if (!element) {
+      setStarted(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setStarted(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '640px' },
+    )
+
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!started) return
     const controller = new AbortController()
 
     async function load() {
@@ -73,10 +99,11 @@ export function GithubSection() {
 
     load()
     return () => controller.abort()
-  }, [])
+  }, [started])
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="github-title"
       className="scroll-mt-24 py-16 md:py-24"
     >
