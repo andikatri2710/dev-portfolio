@@ -16,8 +16,8 @@ export const experiences: ExperienceItem[] = [
         en: 'Designed REST API endpoints and connected third-party services into the product flow.',
       },
       {
-        id: 'Menjaga kualitas rilis lewat code review, perbaikan bug, dan penyetelan performa. TODO: dampak terukur (waktu rilis / bug / performa) bila ada.',
-        en: 'Protected release quality through code reviews, bug fixes, and performance tuning. TODO: add measurable impact (lead time / bugs / performance) if available.',
+        id: 'Menjaga kualitas rilis lewat code review, perbaikan bug, dan penyetelan performa.',
+        en: 'Protected release quality through code reviews, bug fixes, and performance tuning.',
       },
     ],
     technologies: [
@@ -53,8 +53,8 @@ export const experiences: ExperienceItem[] = [
         en: 'Integrated AI chatbots plus WhatsApp, Telegram, Instagram, Facebook, TikTok, and marketplace APIs.',
       },
       {
-        id: 'Mengotomasi alur operasional dan analisis data agar tim tidak mengerjakan proses berulang secara manual. TODO: dampak terukur (waktu respons / volume pesan / tiket) bila ada.',
-        en: 'Automated operational workflows and data analysis so teams spend less time on repetitive manual work. TODO: add measurable impact (response time / message volume / tickets) if available.',
+        id: 'Mengotomasi alur operasional dan analisis data agar tim tidak mengerjakan proses berulang secara manual.',
+        en: 'Automated operational workflows and data analysis so teams spend less time on repetitive manual work.',
       },
     ],
     technologies: [
@@ -84,8 +84,8 @@ export const experiences: ExperienceItem[] = [
         en: 'Wrote SQL queries for operational reports so data did not have to be assembled by hand.',
       },
       {
-        id: 'Menyelesaikan perbaikan bug dan penyesuaian fitur berdasarkan kebutuhan pengguna. TODO: dampak terukur (waktu laporan / error) bila ada.',
-        en: 'Delivered bug fixes and feature changes based on user needs. TODO: add measurable impact (report turnaround / errors) if available.',
+        id: 'Menyelesaikan perbaikan bug dan penyesuaian fitur berdasarkan kebutuhan pengguna.',
+        en: 'Delivered bug fixes and feature changes based on user needs.',
       },
     ],
     technologies: ['PHP', 'JavaScript', 'jQuery', 'MySQL'],
